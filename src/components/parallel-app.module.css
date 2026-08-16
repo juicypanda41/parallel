@@ -1,0 +1,299 @@
+.shell {
+  min-height: 100vh;
+  color: #202124;
+  background: #f4f4f2;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.topbar {
+  min-height: 58px;
+  display: grid;
+  grid-template-columns: 160px minmax(180px, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 18px;
+  border-bottom: 1px solid #aeb1b5;
+  background: #e9e9e6;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.brand { color: #111; font-family: "Courier New", Courier, monospace; font-size: 17px; font-weight: 700; }
+.projectTitle { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; }
+.projectTitle span,
+.sideHeading span,
+.canvasHeader span,
+.compareHeader span,
+.constraintCard > span,
+.routeLabel span,
+.metrics span,
+.branchSelectors label > span,
+.scoreboard > div > span,
+.dialogHeader span { color: #686b70; font-family: "Courier New", Courier, monospace; font-size: 10px; letter-spacing: .04em; }
+.projectTitle strong { overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.projectTitle i { padding: 2px 5px; border: 1px solid #aeb1b5; border-radius: 2px; color: #55585d; font-size: 10px; font-style: normal; }
+
+.actions { display: flex; gap: 4px; }
+.actions button,
+.constraintCard button,
+.mergeCta,
+.projectPicker button {
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid #96999e;
+  border-radius: 2px;
+  color: #202124;
+  background: #f8f8f6;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.actions button:hover,
+.constraintCard button:hover,
+.projectPicker button:hover { background: #dededb; }
+.actions .primaryAction,
+.mergeCta,
+.completeMerge { border-color: #174ea6; color: #fff; background: #174ea6; }
+.actions .generateAction { border-color: #174ea6; color: #174ea6; background: #f8f8f6; }
+.actions .primaryAction:hover,
+.mergeCta:hover,
+.completeMerge:hover { background: #123e84; }
+
+.purposeLine { margin: 0; padding: 9px 18px; border-bottom: 1px solid #aeb1b5; color: #44474b; background: #f4f4f2; font-size: 12px; line-height: 1.4; text-align: center; }
+.workspace { min-height: calc(100vh - 95px); display: grid; grid-template-columns: 252px minmax(0, 1fr); }
+.sidebar { display: flex; flex-direction: column; padding: 16px 12px; border-right: 1px solid #aeb1b5; background: #ededeb; }
+.projectPicker { display: grid; gap: 7px; padding: 2px 2px 16px; margin-bottom: 14px; border-bottom: 1px solid #c5c7ca; }
+.projectPicker label { color: #686b70; font-family: "Courier New", Courier, monospace; font-size: 10px; letter-spacing: .04em; }
+.projectPicker select,
+.branchSelectors select { width: 100%; min-height: 38px; padding: 7px 8px; border: 1px solid #96999e; border-radius: 2px; color: #202124; background: #f8f8f6; cursor: pointer; }
+.projectPicker button { justify-self: start; background: transparent; }
+.projectPicker small { color: #686b70; font-size: 11px; line-height: 1.45; }
+.sideHeading { display: flex; justify-content: space-between; align-items: center; padding: 0 4px 8px; }
+.sideHeading button { min-width: 30px; height: 30px; border: 1px solid #96999e; border-radius: 2px; background: transparent; cursor: pointer; }
+
+.branchList { display: flex; flex-direction: column; }
+.branchList > button {
+  width: 100%;
+  min-height: 52px;
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 7px;
+  border: 0;
+  border-top: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+  color: #202124;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.branchList > button:hover { background: #e1e1de; }
+.branchList > button.activeBranch { border-color: #aeb1b5; background: #f8f8f6; }
+.branchList code,
+.routeLabel code,
+.mergeSummary code { color: #55585d; font-family: "Courier New", Courier, monospace; font-size: 10px; }
+.branchList button > span { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
+.branchList strong { overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.branchList small { color: #686b70; font-family: "Courier New", Courier, monospace; font-size: 9px; }
+.branchList b { color: #174ea6; font-family: "Courier New", Courier, monospace; font-size: 9px; letter-spacing: .05em; }
+
+.constraintCard { margin-top: auto; padding: 13px; border: 1px solid #9b8750; border-radius: 2px; background: #f1ead7; }
+.constraintCard strong { display: block; margin: 7px 0 4px; font-size: 12px; }
+.constraintCard p { margin-bottom: 11px; color: #625d50; font-size: 11px; line-height: 1.45; }
+.constraintCard button { min-height: 32px; padding: 5px 8px; background: #f8f8f6; font-size: 11px; }
+
+.mainPanel { min-width: 0; background: #f4f4f2; }
+.canvasHeader,
+.compareHeader { min-height: 126px; display: flex; justify-content: space-between; align-items: center; gap: 22px; padding: 22px 30px; border-bottom: 1px solid #aeb1b5; }
+.canvasHeader h1,
+.compareHeader h1 { margin: 6px 0 4px; color: #111; font-size: clamp(22px, 3vw, 29px); font-weight: 650; letter-spacing: -.025em; }
+.canvasHeader p,
+.compareHeader p { max-width: 650px; color: #686b70; font-size: 12px; line-height: 1.45; }
+.metrics { display: flex; border: 1px solid #aeb1b5; background: #ededeb; }
+.metrics > div { min-width: 112px; display: flex; flex-direction: column; padding: 11px 14px; border-left: 1px solid #aeb1b5; }
+.metrics > div:first-child { border-left: 0; }
+.metrics strong { margin: 4px 0 2px; color: #111; font-family: "Courier New", Courier, monospace; font-size: 18px; }
+.metrics small { color: #686b70; font-size: 10px; }
+.metrics small.good { color: #27632a; }
+.metrics small.bad { color: #a12b25; }
+
+.mapCanvas { min-height: calc(100vh - 184px); position: relative; padding: 28px 30px; }
+.mapGrid { display: none; }
+.routeLabel { display: flex; align-items: center; gap: 9px; padding-bottom: 13px; margin-bottom: 17px; border-bottom: 1px solid #aeb1b5; font-size: 12px; font-weight: 600; }
+.routeLabel code { padding-right: 2px; }
+.routeLabel button,
+.emptyRoute button { min-height: 32px; margin-left: auto; padding: 5px 9px; border: 1px solid #96999e; border-radius: 2px; background: #f8f8f6; font-size: 11px; font-weight: 600; cursor: pointer; }
+.routeLabel button:hover,
+.emptyRoute button:hover { background: #dededb; }
+.emptyRoute { width: min(560px, 100%); padding: 22px; border: 1px dashed #96999e; background: #ededeb; }
+.emptyRoute > span { color: #686b70; font-family: "Courier New", Courier, monospace; font-size: 10px; }
+.emptyRoute h2 { margin: 8px 0 5px; color: #111; font-size: 18px; }
+.emptyRoute p { max-width: 450px; color: #686b70; font-size: 12px; line-height: 1.5; }
+.emptyRoute button { margin: 15px 0 0; border-color: #174ea6; color: #fff; background: #174ea6; }
+
+.route { position: relative; max-width: 750px; display: flex; flex-direction: column; padding-left: 2px; }
+.route::before { content: ""; position: absolute; top: 17px; bottom: 17px; left: 15px; width: 1px; background: #5f6368; }
+.station { min-height: 74px; display: grid; grid-template-columns: 30px 1fr; gap: 13px; align-items: center; position: relative; padding: 5px 0; border: 0; color: inherit; background: transparent; text-align: left; cursor: pointer; }
+.node { width: 28px; height: 28px; display: grid; place-items: center; z-index: 2; border: 1px solid #5f6368; border-radius: 50%; background: #f4f4f2; }
+.node i { color: #55585d; font-family: "Courier New", Courier, monospace; font-size: 9px; font-style: normal; }
+.decisionCard { display: grid; grid-template-columns: 125px 1fr; gap: 4px 14px; padding: 11px 13px; border: 1px solid #aeb1b5; background: #f8f8f6; }
+.station:hover .decisionCard { border-color: #55585d; }
+.decisionCard small { grid-row: 1 / 3; align-self: center; color: #686b70; font-family: "Courier New", Courier, monospace; font-size: 9px; letter-spacing: .03em; text-transform: uppercase; }
+.decisionCard strong { color: #111; font-size: 13px; }
+.decisionCard em { color: #686b70; font-size: 11px; font-style: normal; }
+
+.mapNote { position: absolute; top: 76px; right: 30px; width: 258px; padding: 14px; border: 1px solid #aeb1b5; background: #ededeb; }
+.mapNote strong,
+.mapNote span { display: block; }
+.mapNote strong { font-size: 12px; }
+.mapNote span { margin: 6px 0 11px; color: #686b70; font-size: 11px; line-height: 1.45; }
+.mapNote button { padding: 0; border: 0; color: #174ea6; background: transparent; font-size: 11px; text-decoration: underline; cursor: pointer; }
+
+.branchSelectors { display: grid; grid-template-columns: 1fr 44px 1fr; align-items: end; gap: 14px; padding: 22px 30px 14px; }
+.branchSelectors label { display: flex; flex-direction: column; gap: 6px; }
+.branchSelectors > div { padding: 11px 0; color: #686b70; font-family: "Courier New", Courier, monospace; font-size: 10px; text-align: center; }
+.scoreboard { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 30px 18px; border: 1px solid #aeb1b5; background: #ededeb; }
+.scoreboard > div { display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; padding: 12px 14px; border-left: 1px solid #aeb1b5; }
+.scoreboard > div:first-child { border-left: 0; }
+.scoreboard strong { color: #111; font-family: "Courier New", Courier, monospace; font-size: 15px; }
+.scoreboard i { margin: 0 7px; color: #686b70; font-size: 9px; font-style: normal; }
+.diffTable { margin: 0 30px 40px; overflow: hidden; border: 1px solid #aeb1b5; background: #f8f8f6; }
+.diffTable > div { display: grid; grid-template-columns: 178px 1fr 1fr; }
+.diffTable > div > * { padding: 11px 13px; border-left: 1px solid #c5c7ca; }
+.diffTable > div > *:first-child { border-left: 0; }
+.diffTable > div + div { border-top: 1px solid #c5c7ca; }
+.diffHead { color: #686b70; background: #dededb; font-family: "Courier New", Courier, monospace; font-size: 9px; letter-spacing: .04em; }
+.diffTable strong { display: flex; align-items: center; justify-content: space-between; font-size: 11px; }
+.diffTable span { display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+.diffTable small { color: #686b70; font-size: 9px; font-weight: 400; }
+.diffTable strong small { color: #a12b25; font-family: "Courier New", Courier, monospace; font-size: 8px; }
+.changedRow { background: #f1ead7; }
+
+.mergeSummary { display: flex; align-items: center; gap: 8px; margin: 20px 30px; font-size: 12px; }
+.mergeSummary i { margin: 0 5px; color: #686b70; font-style: normal; }
+.mergeSummary b { padding: 4px 7px; border: 1px solid #96999e; font-family: "Courier New", Courier, monospace; font-size: 9px; }
+.mergeList { display: flex; flex-direction: column; gap: 9px; margin: 0 30px 26px; }
+.mergeList article { padding: 13px; border: 1px solid #aeb1b5; background: #f8f8f6; }
+.mergeTitle { display: flex; justify-content: space-between; margin-bottom: 9px; font-size: 12px; font-weight: 600; }
+.mergeTitle b { color: #a12b25; font-family: "Courier New", Courier, monospace; font-size: 8px; text-transform: uppercase; }
+.mergeTitle b.auto { color: #27632a; }
+.baseValue { margin: -1px 0 8px; padding: 6px 8px; border: 1px solid #c5c7ca; color: #686b70; background: #ededeb; font-family: "Courier New", Courier, monospace; font-size: 8px; }
+.baseValue strong { margin-left: 6px; color: #202124; }
+.choiceGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.choiceGrid button { min-height: 88px; display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; position: relative; padding: 10px; border: 1px solid #aeb1b5; border-radius: 0; color: #202124; background: #f4f4f2; text-align: left; cursor: pointer; }
+.choiceGrid button small { color: #686b70; font-family: "Courier New", Courier, monospace; font-size: 9px; text-transform: uppercase; }
+.choiceGrid button strong,
+.choiceGrid button span { grid-column: 1 / 3; }
+.choiceGrid button strong { font-size: 12px; }
+.choiceGrid button span { color: #686b70; font-size: 10px; }
+.choiceGrid button em { position: absolute; top: 7px; right: 8px; color: #174ea6; font-family: "Courier New", Courier, monospace; font-size: 8px; font-style: normal; }
+.choiceGrid button.selectedChoice { border: 2px solid #174ea6; padding: 9px; background: #edf2fa; }
+.mergeFooter { position: sticky; bottom: 0; display: flex; justify-content: flex-end; align-items: center; gap: 7px; padding: 12px 30px; border-top: 1px solid #aeb1b5; background: #e9e9e6; }
+.mergeFooter > span { margin-right: auto; color: #686b70; font-family: "Courier New", Courier, monospace; font-size: 9px; }
+.mergeFooter button { min-height: 36px; padding: 6px 10px; border: 1px solid #96999e; border-radius: 2px; background: #f8f8f6; font-size: 11px; font-weight: 600; cursor: pointer; }
+.mergeFooter .completeMerge { color: #fff; background: #174ea6; border-color: #174ea6; }
+.mergeFooter .completeMerge:disabled { opacity: .45; cursor: not-allowed; }
+
+.dialogBackdrop { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(20, 20, 20, .62); }
+.dialog { width: min(510px, 100%); overflow: hidden; border: 1px solid #55585d; background: #f4f4f2; }
+.dialogHeader { display: flex; justify-content: space-between; padding: 17px 19px 13px; border-bottom: 1px solid #aeb1b5; }
+.dialogHeader h2 { margin-top: 4px; color: #111; font-size: 19px; font-weight: 650; }
+.dialogHeader button { align-self: start; min-height: 32px; padding: 4px 7px; border: 1px solid #96999e; border-radius: 2px; background: transparent; font-size: 10px; cursor: pointer; }
+.dialog label { display: flex; flex-direction: column; gap: 6px; margin: 15px 19px; }
+.dialog label > span { color: #686b70; font-family: "Courier New", Courier, monospace; font-size: 9px; letter-spacing: .04em; }
+.dialog label > small { align-self: flex-end; color: #686b70; font-family: "Courier New", Courier, monospace; font-size: 9px; }
+.dialog input,
+.dialog textarea,
+.dialog select { width: 100%; padding: 9px; border: 1px solid #96999e; border-radius: 0; outline: none; color: #202124; background: #f8f8f6; }
+.dialog input:focus,
+.dialog textarea:focus,
+.dialog select:focus,
+.projectPicker select:focus,
+.branchSelectors select:focus { border-color: #174ea6; outline: 2px solid #9db8e5; outline-offset: 1px; }
+.formRow { display: grid; grid-template-columns: 1fr 1fr; padding: 0 9px; }
+.formRow label { margin-left: 10px; margin-right: 10px; }
+.dialogActions { display: flex; justify-content: flex-end; gap: 7px; padding: 13px 19px; border-top: 1px solid #aeb1b5; background: #e9e9e6; }
+.dialogActions button { min-height: 36px; padding: 6px 10px; border: 1px solid #96999e; border-radius: 2px; background: #f8f8f6; font-size: 11px; font-weight: 600; cursor: pointer; }
+.dialogActions button:last-child { border-color: #174ea6; color: #fff; background: #174ea6; }
+.dialogActions button:disabled,
+.dialogHeader button:disabled { opacity: .5; cursor: not-allowed; }
+.generateDialog { width: min(620px, 100%); }
+.pipelineNote { margin: 4px 19px 8px; padding: 9px 10px; border: 1px solid #aeb1b5; background: #ededeb; }
+.pipelineNote span { display: block; margin-bottom: 4px; color: #55595e; font-family: "Courier New", monospace; font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+.pipelineNote p { margin: 0; color: #303236; font-size: 11px; line-height: 1.45; }
+.dataNotice { margin: 4px 19px 15px; padding: 10px; border: 1px solid #9b8750; background: #f1ead7; color: #625d50; font-size: 11px; line-height: 1.45; }
+.formError { margin: 0 19px 15px; padding: 9px 10px; border: 1px solid #a12b25; color: #7f211d; background: #f5e5e3; font-size: 11px; }
+.shareBody { padding: 15px 19px 5px; }
+.shareBody > p { color: #55585d; font-size: 11px; line-height: 1.55; }
+.shareBody label { margin: 14px 0 7px; }
+.shareBody textarea { font-family: "Courier New", Courier, monospace; font-size: 9px; resize: none; }
+.shareBody > small { display: block; margin-bottom: 12px; color: #686b70; font-size: 9px; line-height: 1.45; }
+.toast { position: fixed; right: 18px; bottom: 18px; z-index: 80; padding: 10px 13px; border: 1px solid #55585d; color: #202124; background: #f8f8f6; font-size: 11px; }
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible { outline: 2px solid #174ea6; outline-offset: 2px; }
+
+@media (max-width: 1120px) {
+  .topbar { grid-template-columns: 130px 1fr; }
+  .projectTitle { display: none; }
+  .workspace { grid-template-columns: 224px minmax(0, 1fr); }
+  .mapNote { display: none; }
+}
+
+@media (max-width: 820px) {
+  .topbar { grid-template-columns: 1fr; }
+  .actions { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .actions button { min-height: 42px; padding: 6px; }
+  .workspace { display: block; }
+  .sidebar { border-right: 0; border-bottom: 1px solid #aeb1b5; }
+  .projectPicker { grid-template-columns: 1fr auto; }
+  .projectPicker label,
+  .projectPicker small { grid-column: 1 / -1; }
+  .branchList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .branchList > button { min-width: 0; }
+  .constraintCard { display: none; }
+  .canvasHeader,
+  .compareHeader { align-items: flex-start; flex-direction: column; padding: 19px; }
+  .metrics { width: 100%; }
+  .metrics > div { min-width: 0; flex: 1; padding: 9px; }
+  .mapCanvas { padding: 22px 19px; }
+  .branchSelectors { grid-template-columns: 1fr; padding: 19px; }
+  .branchSelectors > div { display: none; }
+  .scoreboard { grid-template-columns: 1fr; margin: 0 19px 17px; }
+  .scoreboard > div { border-top: 1px solid #aeb1b5; border-left: 0; }
+  .scoreboard > div:first-child { border-top: 0; }
+  .diffTable { margin: 0 19px 28px; overflow-x: auto; }
+  .diffTable > div { min-width: 640px; }
+  .mergeList,
+  .mergeSummary { margin-left: 19px; margin-right: 19px; }
+}
+
+@media (max-width: 540px) {
+  .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .actions button,
+  .sideHeading button,
+  .dialogHeader button { min-width: 44px; min-height: 44px; }
+  .projectPicker { grid-template-columns: 1fr; }
+  .projectPicker label,
+  .projectPicker small { grid-column: auto; }
+  .projectPicker button { width: 100%; }
+  .branchList { grid-template-columns: 1fr; }
+  .metrics strong { font-size: 15px; }
+  .routeLabel { flex-wrap: wrap; }
+  .routeLabel button { width: 100%; margin: 4px 0 0; }
+  .decisionCard { grid-template-columns: 1fr; }
+  .decisionCard small { grid-row: auto; }
+  .choiceGrid,
+  .formRow { grid-template-columns: 1fr; }
+  .dialog input,
+  .dialog textarea,
+  .dialog select,
+  .projectPicker select { font-size: 16px; }
+  .mergeFooter { flex-wrap: wrap; padding: 11px 15px; }
+  .mergeFooter > span { width: 100%; }
+}
