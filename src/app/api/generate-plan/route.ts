@@ -1,9 +1,10 @@
 import { generationInputSchema } from "@/lib/ai/contracts";
 import { generateProject, PlanGenerationError } from "@/lib/ai/generate-project";
+import { safeGenerationErrorDetails } from "@/lib/ai/generation-errors";
 import { rateLimit, type RateLimitResult } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
-export const maxDuration = 70;
+export const maxDuration = 300;
 
 const responseHeaders = {
   "Cache-Control": "no-store, max-age=0",
@@ -76,6 +77,7 @@ export async function POST(request: Request) {
       requestId,
       error: error instanceof Error ? error.name : "UnknownError",
       stage: error instanceof PlanGenerationError ? error.stage : "unknown",
+      ...safeGenerationErrorDetails(error),
     });
     if (error instanceof PlanGenerationError) {
       const status = error.stage === "configuration" ? 503 : 502;

@@ -164,7 +164,8 @@ Add a newly created Gemini key:
 
 ```env
 GEMINI_API_KEY=your_new_key
-GEMINI_MODEL=gemini-3.7-flash
+GEMINI_MODEL=gemini-3.5-flash
+GEMINI_FALLBACK_MODEL=gemini-3.5-flash-lite
 ```
 
 Do not prefix the key with `NEXT_PUBLIC_`. Next.js exposes variables with that prefix to browser JavaScript. Do not paste a key into chat, source code, an issue, or a commit. Revoke and replace any key that has been shared.
@@ -196,7 +197,8 @@ Enter `3000` as the maximum budget. A successful response creates three branches
 | Variable | Required | Description |
 | --- | --- | --- |
 | `GEMINI_API_KEY` | Yes | Server-only Google Gemini credential |
-| `GEMINI_MODEL` | No | Gemini model identifier, with a project default |
+| `GEMINI_MODEL` | No | Primary Gemini model identifier, defaulting to `gemini-3.5-flash` |
+| `GEMINI_FALLBACK_MODEL` | No | Backup model used for provider outages, quota limits, and invalid structured output |
 | `UPSTASH_REDIS_REST_URL` | No | Upstash Redis REST endpoint for distributed limits |
 | `UPSTASH_REDIS_REST_TOKEN` | No | Upstash Redis REST credential |
 | `KV_REST_API_URL` | No | Alternate Redis URL supported by the limiter |
